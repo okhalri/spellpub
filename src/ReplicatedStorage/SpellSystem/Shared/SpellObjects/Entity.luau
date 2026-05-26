@@ -1,0 +1,22 @@
+--!strict
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local system = ReplicatedStorage.SpellSystem
+local types = require(system.Types)
+
+local mt = {}
+mt.__index = mt
+
+function mt.new(owner: Player, coordinate: CFrame): types.Entity<{}>
+	return {
+		Owner = owner,
+		Coordinate = coordinate,
+		Extensions = {},
+		Id = HttpService:GenerateGUID(),
+		Intent = {}
+	}
+end
+
+return mt
