@@ -20,6 +20,29 @@ local function NodeDelay(self: types.Context)
 	task.wait(self.Caster.CastingSpeed or .1)
 end
 
+local function IsSetType(typeData: types.TypeData): boolean
+	if typeData.Kind == "ControlFlow" then return false end
+	return typeData.Set
+end
+
+local function UnwrapSetType(typeData: types.TypeData): types.TypeData
+	if typeData.Kind == "Concrete" then
+		return {Kind = "Concrete", Set = false, Type = typeData.Type}
+	elseif typeData.Kind == "Generic" then
+		return {Kind = "Generic", Set = false, GenericName = typeData.GenericName, RequiresType = typeData.RequiresType}
+	end
+	return typeData
+end
+
+local function WrapAsSetType(typeData: types.TypeData): types.TypeData
+	if typeData.Kind == "Concrete" then
+		return {Kind = "Concrete", Set = true, Type = typeData.Type}
+	elseif typeData.Kind == "Generic" then
+		return {Kind = "Generic", Set = true, GenericName = typeData.GenericName, RequiresType = typeData.RequiresType}
+	end
+	return typeData
+end
+
 function mt.EvaluateDataPacket<T>(self: types.Context, packet: types.DataPacket<T>, requiredType: string): T?
 	assert(validator.IsValueOfType(packet.Type, requiredType), "Error in packet typing.")
 	
@@ -48,34 +71,87 @@ end
 
 function mt.ExecuteCurrentNode(self: types.Context): number?
 	self.TotalEvaluations += 1
-	
+
 	local nodeKey = self.Spell[self.CurrentStep]
 	if not nodeKey then self:Stop() return nil end
-	
+
 	local node = self.Nodes[nodeKey]
 	assert(node, `NodeKey: {nodeKey} exists, but node does not.`)
-	
+
 	local vars: {[string]: types.DataPacket<any>} = {}
-	
+
 	for i, requirement in node.Requires do
 		if requirement.Filled then
 			vars[requirement.InputName] = self.Outputs[requirement.From][requirement.OutputName]
 		elseif requirement.FallbackValue then
 			vars[requirement.InputName] = requirement.FallbackValue :: types.DataPacket<any>
 		end
-		
 	end
-	
+
 	for i, var in node.Variables do
 		vars[var.Name] = var.Value
 	end
-	
-	local result, goto = nodeFunctions[node.Id](self, vars)
-	
+
+	-- Determine if any input is a Set; if so, fan-out one call per element
+	local setSize = 0
+	for _, packet in vars do
+		if IsSetType(packet.Type) then
+			local arr = packet.Value :: {any}
+			if #arr > setSize then
+				setSize = #arr
+			end
+		end
+	end
+
+	local result: {[string]: types.DataPacket<any>}
+	local goto: number?
+
+	if setSize > 0 then
+		local collectedResults: {{[string]: types.DataPacket<any>}} = table.create(setSize)
+		local pending = setSize
+		local resumeTarget = coroutine.running()
+
+		for i = 1, setSize do
+			local iterVars: {[string]: types.DataPacket<any>} = {}
+			for name, packet in vars do
+				if IsSetType(packet.Type) then
+					local arr = packet.Value :: {any}
+					iterVars[name] = {Type = UnwrapSetType(packet.Type), Value = arr[i]}
+				else
+					iterVars[name] = packet
+				end
+			end
+
+			task.spawn(function()
+				collectedResults[i] = nodeFunctions[node.Id](self, iterVars)
+				pending -= 1
+				if pending == 0 then
+					task.spawn(resumeTarget)
+				end
+			end)
+		end
+
+		if pending > 0 then
+			coroutine.yield()
+		end
+
+		result = {}
+		for _, iterResult in collectedResults do
+			for key, packet in iterResult do
+				if not result[key] then
+					result[key] = {Type = WrapAsSetType(packet.Type), Value = {}}
+				end
+				table.insert(result[key].Value :: {any}, packet.Value)
+			end
+		end
+	else
+		result, goto = nodeFunctions[node.Id](self, vars)
+	end
+
 	self.Outputs[nodeKey] = result
-	
+
 	NodeDelay(self)
-	
+
 	return goto
 end
 
