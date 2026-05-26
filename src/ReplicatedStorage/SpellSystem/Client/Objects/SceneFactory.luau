@@ -871,7 +871,11 @@ end
 function scene.new(spellName: string?, existingGraph: types.SavableSpell?): types.Scene
 	local screenGui = assets.ScreenGui:Clone()
 	screenGui.Parent = player.PlayerGui
-	
+
+	local viewportCamera = Instance.new("Camera")
+	viewportCamera.Parent = screenGui.Viewport
+	screenGui.Viewport.CurrentCamera = viewportCamera
+
 	local sceneobject = setmetatable({
 		SpellName = spellName or "Unnamed Spell",
 		LastSave = os.clock(),
@@ -891,6 +895,7 @@ function scene.new(spellName: string?, existingGraph: types.SavableSpell?): type
 			UiScale = screenGui.Frame.ImageLabel.UIScale,
 			Container = screenGui.Frame.ImageLabel,
 			Viewport = screenGui.Viewport,
+			ViewportCamera = viewportCamera,
 			NodeList = screenGui.NodeList,
 			ScreenGui = screenGui
 		},
