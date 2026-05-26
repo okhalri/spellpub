@@ -108,6 +108,7 @@ function mt.ExecuteCurrentNode(self: types.Context): number?
 
 	if setSize > 0 then
 		local collectedResults: {{[string]: types.DataPacket<any>}} = table.create(setSize)
+		local collectedGotos: {number?} = table.create(setSize)
 		local pending = setSize
 		local resumeTarget = coroutine.running()
 
@@ -123,7 +124,9 @@ function mt.ExecuteCurrentNode(self: types.Context): number?
 			end
 
 			task.spawn(function()
-				collectedResults[i] = nodeFunctions[node.Id](self, iterVars)
+				local iterResult, iterGoto = nodeFunctions[node.Id](self, iterVars)
+				collectedResults[i] = iterResult
+				collectedGotos[i] = iterGoto
 				pending -= 1
 				if pending == 0 then
 					task.spawn(resumeTarget)
@@ -142,6 +145,13 @@ function mt.ExecuteCurrentNode(self: types.Context): number?
 					result[key] = {Type = WrapAsSetType(packet.Type), Value = {}}
 				end
 				table.insert(result[key].Value :: {any}, packet.Value)
+			end
+		end
+
+		for _, g in collectedGotos do
+			if g then
+				goto = g
+				break
 			end
 		end
 	else

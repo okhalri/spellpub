@@ -5,6 +5,8 @@ local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer :: Player
 
+require(script.Parent.BuildAssets)
+
 local system = ReplicatedStorage.SpellSystem
 local objects = system.Client.Objects
 
