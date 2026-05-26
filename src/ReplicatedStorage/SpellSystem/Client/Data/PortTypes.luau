@@ -102,7 +102,49 @@ local portTypes: {[string]: types.PortType} = {
 			Set = Images.LeftArrow.Set,
 			Single = Images.LeftArrow.Default,
 		},
-	}
+	},
+
+	Boolean = {
+		TypeName = "Boolean",
+		InheritsFrom = {},
+		Color = Color3.fromRGB(255, 120, 80),
+		Image = {
+			Set = Images.Square.Set,
+			Single = Images.Square.Default,
+		},
+	},
+
+	String = {
+		TypeName = "String",
+		InheritsFrom = {"Data"},
+		Color = Color3.fromRGB(200, 160, 80),
+		Image = {
+			Set = Images.Square.Set,
+			Single = Images.Square.Default,
+		},
+	},
+
+	-- Spatial region type produced by Create Bounded Field and consumed by field query nodes.
+	BoundedField = {
+		TypeName = "BoundedField",
+		InheritsFrom = {},
+		Color = Color3.fromRGB(67, 110, 125),
+		Image = {
+			Set = Images.Square.Set,
+			Single = Images.Square.Default,
+		},
+	},
+
+	-- Moving projectile entity type produced by Create Mana Bolt and similar nodes.
+	Projectile = {
+		TypeName = "Projectile",
+		InheritsFrom = {},
+		Color = Color3.fromRGB(125, 72, 79),
+		Image = {
+			Set = Images.RightArrow.Set,
+			Single = Images.RightArrow.Default,
+		},
+	},
 }
 
 return portTypes

@@ -17,7 +17,7 @@ local function MakeNodeFrame(nodeData: types.NodeData, node: types.Node)
 	frame.Container.TitleCard.TextLabel.Text = nodeData.NodeId
 	
 	node.Frame = frame :: any
-	
+
 	for _, componentData in nodeData.Components do
 		table.insert(node.Components, componentFactory.new(componentData, node))
 	end	

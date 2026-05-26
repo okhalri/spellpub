@@ -95,6 +95,12 @@ function mt.SpawnSubSpell(self: types.Context, id: number)
 	self.State = "Running"	
 end
 
+function mt.Run(self: types.Context)
+	self.State = "Running"
+	
+	self:Next()
+end
+
 function mt.Stop(self: types.Context)
 	self.State = "Halted"
 end
@@ -131,7 +137,7 @@ function mt.new(entityManager: types.EntityManager, caster: types.Entity<types.C
 		
 		SpellId = HttpService:GenerateGUID(),
 		StartTime = os.clock()
-	}, mt) :: types.Context
+	} :: any, mt) :: types.Context
 
 	return self	
 end

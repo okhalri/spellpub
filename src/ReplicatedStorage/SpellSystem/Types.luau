@@ -7,7 +7,7 @@ local signal = require(ReplicatedStorage.Dependencies.Signal)
 export type NodeFrame = typeof(system.Client.Assets.Node)
 export type ComponentFrame = typeof(system.Client.Assets.ComponentExample)
 
-export type Entity<Extension> = Extension & {
+export type Entity<Extension = {}> = Extension & {
 	Update: (self: Entity<Extension>, dt: number) -> ()?,
 	CleanUp: (self: Entity<Extension>) -> ()?,
 	Owner: Player,	
@@ -256,6 +256,7 @@ export type Context = {
 	EvaluateDataPacket: <T>(self: Context, packet: DataPacket<T>) -> (T?),
 	JumpTo: (self: Context, to: number) -> (),
 	Next: (self: Context) -> (),
+	Run: (self: Context) -> (),
 	ExecuteCurrentNode: (self: Context) -> (number?), -- if jumps to another node, that node's Id is returned.
 	SpawnSubSpell: (self: Context, id: number) -> (),
 	Stop: (self: Context) -> (),
@@ -284,6 +285,41 @@ export type EntityManager = {
 }
 
 export type NodeFunction = (context: Context, inputs: {[string]: DataPacket<any>}) -> ({[string]: DataPacket<any>}, number?)
+
+-- Extension for entities that represent spatial bounding regions.
+-- Parts tagged with "BoundedField" in Extensions[].
+export type BoundedFieldExtension = {
+	_Part: BasePart,
+	Size: Vector3,
+	Shape: Enum.PartType,
+	FollowOrigin: boolean,
+	Rules: {any},
+	-- Resizes the field with a tween animation.
+	SetSize: (Entity<BoundedFieldExtension>, Vector3) -> (),
+	-- Returns all registered entities spatially inside the field.
+	GetTargets: (Entity<BoundedFieldExtension>, EntityManager) -> {Entity<AnyExtension>},
+}
+
+-- Extension for entities that represent moving projectiles.
+-- Parts tagged with "Projectile" in Extensions[].
+export type ProjectileExtension = {
+	_Model: BasePart,
+	Target: Entity<AnyExtension>?,
+	SeekStrength: number,
+	Speed: number,
+	State: "Spawning" | "Flying" | "PostHit" | "Cancelled",
+	Direction: Vector3,
+	Lifetime: number,
+	SpawnTime: number,
+	-- Callbacks fired with (hitEntity?, hitPosition) when the projectile collides.
+	OnHitBindings: {(Entity<AnyExtension>?, Vector3) -> ()},
+	-- Transitions State from "Spawning" to "Flying".
+	Launch: (Entity<ProjectileExtension>) -> (),
+	-- Updates the seek direction toward a new target.
+	SetTarget: (Entity<ProjectileExtension>, Entity<AnyExtension>) -> (),
+	-- Immediately destroys the projectile model and cancels movement.
+	Destroy: (Entity<ProjectileExtension>) -> (),
+}
 
 export type VisualizerWorld = {
 

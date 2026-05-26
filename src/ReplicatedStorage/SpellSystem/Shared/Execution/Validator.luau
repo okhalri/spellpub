@@ -110,7 +110,7 @@ function validator.IsValueOfType(typeData: types.TypeData, value: string?): bool
 		return false
 	end
 	
-	if validationFunctions[toValidateAgainst] and validationFunctions[toValidateAgainst](value) then
+	if validationFunctions[toValidateAgainst] and validationFunctions[toValidateAgainst](value) ~= nil then
 		return true
 	end
 	

@@ -26,14 +26,18 @@ scene.Signals.Run:connect(function()
 		table.insert(nodes, v)
 	end
 
+	local worldModel = scene.UiObjects.Viewport:FindFirstChild("WorldModel") :: WorldModel
+	local character = worldModel:FindFirstChild("Caster") :: Model
+	local humanoidRootPart = character:FindFirstChild("HumanoidRootPart") :: BasePart
+
 	local entityManager = entityManagerFactory.new()
-	local caster = casterEntityFactory.new(player, CFrame.new(), player.Character :: Model, 1, 200)
+	local caster = casterEntityFactory.new(player, humanoidRootPart.CFrame, character, 1, 200)
 	local compiledSpell = compiler.Compile(nodes, scene.Connections)
-	local context = contextFactory.new(entityManager, caster, compiledSpell)	
+	local context = contextFactory.new(entityManager, caster, compiledSpell, worldModel)	
 	
 	print(compiledSpell)
 	print(context)	
-	context:Next()
+	context:Run()
 end)
 
 return nil

@@ -15,6 +15,7 @@ local compiler = require(system.Client.Core.Compiler)
 local validator = require(system.Shared.Execution.Validator)
 local register = require(system.Shared.Execution.NodeRegister)
 local nodeFactory = require(system.Client.Objects.NodeFactory)
+local connectionFactory = require(system.Client.Objects.ConnectionFactory)
 local portTyping = require(system.Client.Core.PortTyping)
 
 local player = Players.LocalPlayer :: Player
@@ -26,6 +27,19 @@ local weakMt = {__mode = "v"}
 
 local function weakReference<T>(a: T & any): T
 	return setmetatable(a, weakMt)
+end
+
+local function GetDragPosition(initialMousePos: Vector2, initialNodePos: Vector2, currentMousePos: Vector2): Vector2
+	return currentMousePos - initialMousePos + initialNodePos
+end
+
+local function SnapToGrid(position: Vector2, gridSize: number): Vector2
+	return Vector2.new(position.X // gridSize * gridSize, position.Y // gridSize * gridSize)
+end
+
+local function GetFinalPosition(initialMousePos: Vector2, initialNodePos: Vector2, currentMousePos: Vector2, gridSize: number): Vector2
+	local goal = GetDragPosition(initialMousePos, initialNodePos, currentMousePos) + Vector2.new(gridSize, gridSize) / 2
+	return SnapToGrid(goal, gridSize)
 end
 
 local function SetNodePosition(self: types.Scene, node: types.Node, position: Vector2, tween: boolean?)
@@ -123,28 +137,8 @@ local function SerializeNode(node: types.Node): types.SerializedNode
 end
 
 local function CreateConnection(self: types.Scene, from: types.Component, to: types.Component): types.Connection
-	local connection: types.Connection = {
-		To = {
-			Node = to.Parent,
-			Component = to
-		},
-		From = {
-			Node = from.Parent,
-			Component = from
-		},
-		Path2D = Instance.new("Path2D"),
-		Type = "Data"
-	}
-
-	if from.Type.Kind == "ControlFlow" then
-		connection.Type = "ControlFlow"
-	end
-
-	connection.Path2D.Parent = self.UiObjects.Container
-
+	local connection = connectionFactory.new(from, to, self.UiObjects.Container)
 	table.insert(self.Connections, connection)
-	self:UpdateConnection(connection)
-
 	return connection
 end
 
@@ -160,10 +154,21 @@ local function CreateNode(self: types.Scene, nodeId: string, customuid: string?)
 		node.UniqueId = customuid
 	end
 
+
 	node.Frame.Parent = self.UiObjects.Container :: any
 	self.NodesById[node.UniqueId] = node
 
-	table.insert(self.RblxConnections, node.Frame.Container.MouseButton1Down:Connect(function(x: number, y: number) 
+	table.insert(self.RblxConnections, node.Frame.Container.MouseButton1Down:Connect(function(x: number, y: number)
+		for _, comp in node.Components do
+			if comp.Behavior ~= "Output" then continue end
+			local btn = comp.Frame.TextLabel.Output :: ImageButton
+			local pos = btn.AbsolutePosition
+			local sz = btn.AbsoluteSize
+			if x >= pos.X and x <= pos.X + sz.X and y >= pos.Y and y <= pos.Y + sz.Y then
+				return
+			end
+		end
+
 		local initialPosition = node.Position
 		local initialMousePosition = UserInputService:GetMouseLocation()
 		local last = node.Position
@@ -179,36 +184,41 @@ local function CreateNode(self: types.Scene, nodeId: string, customuid: string?)
 		
 		TweenService:Create(underFrame, uiTween, {Transparency = .7}):Play()
 		
-		assets.NodeMove:Play()	
+		assets.NodeMove:Play()
 		while UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) do
-			local nodeGoal = UserInputService:GetMouseLocation() - initialMousePosition + initialPosition
+			local nodeGoal = GetDragPosition(initialMousePosition, initialPosition, UserInputService:GetMouseLocation())
 			if last ~= nodeGoal then
 				last = nodeGoal
 				SetNodePosition(self, node, nodeGoal, true)
 			end
-			
-			nodeGoal += Vector2.new(self.GridSize, self.GridSize)/2
-			
-			local underFrameGoal = Vector2.new(nodeGoal.X // self.GridSize * self.GridSize, nodeGoal.Y // self.GridSize * self.GridSize) 
+
+			local underFrameGoal = GetFinalPosition(initialMousePosition, initialPosition, UserInputService:GetMouseLocation(), self.GridSize)
 
 			if underFrameLast ~= underFrameGoal then
 				underFrameLast = underFrameGoal
 				TweenService:Create(underFrame, uiTween, {Position = UDim2.fromOffset(underFrameGoal.X, underFrameGoal.Y)}):Play()
 			end
 
-		
 			task.wait()
 		end
-		assets.NodeMove:Play()	
-		
+		assets.NodeMove:Play()
+
 		TweenService:Create(underFrame, uiTween, {Transparency = 1}):Play()
 		task.delay(.5, underFrame.Destroy, underFrame)
-		local temporaryGoal = UserInputService:GetMouseLocation() - initialMousePosition + initialPosition  + Vector2.new(self.GridSize, self.GridSize)/2
-		local frameGoal = Vector2.new(temporaryGoal.X // self.GridSize * self.GridSize, temporaryGoal.Y // self.GridSize * self.GridSize) 
+		local frameGoal = GetFinalPosition(initialMousePosition, initialPosition, UserInputService:GetMouseLocation(), self.GridSize)
 		SetNodePosition(self, node, frameGoal, true)
 
-		assets.NodeMove:Play()	
+		assets.NodeMove:Play()
 	end))
+
+	for _, component in node.Components do
+		if component.Behavior ~= "Output" then continue end
+		local outputBtn = component.Frame.TextLabel.Output :: ImageButton
+		table.insert(self.RblxConnections, outputBtn.MouseButton1Down:Connect(function()
+			if component.BoundConnection then return end
+			connectionFactory.beginDraw(component, self.UiObjects.Container, self)
+		end))
+	end
 
 	return node
 end
@@ -474,16 +484,7 @@ function scene.RemoveConnection(self: types.Scene, connection: types.Connection)
 end
 
 function scene.UpdateConnection(self: types.Scene, connection: types.Connection): ()
-	local from = self:GetRelativePositionFromAbsolutePosition(
-		connection.From.Component.Frame.TextLabel.Output.AbsolutePosition 
-		+ connection.From.Component.Frame.TextLabel.Output.AbsoluteSize/2
-	)
-	local to = self:GetRelativePositionFromAbsolutePosition(
-		connection.To.Component.Frame.TextLabel.Input.AbsolutePosition 
-		+ connection.To.Component.Frame.TextLabel.Input.AbsoluteSize/2
-	)
-
-	connection.Path2D:SetControlPoints({Path2DControlPoint.new(from), Path2DControlPoint.new(to)})
+	connectionFactory.update(connection, self.UiObjects.Container)
 end
 
 function scene.RemoveConnectionsForNode(self: types.Scene, node: types.Node): ()
@@ -766,7 +767,7 @@ local function RegisterNodeComponents(self: types.Scene, node: types.Node)
 end
 
 local function BuildNodeList(self: types.Scene)
-	local scrollingFrame = self.UiObjects.NodeList:FindFirstChild("NodeList")
+	local scrollingFrame = self.UiObjects.NodeList:FindFirstChild("NodeList") :: ScrollingFrame
 	
 	for i, nodeData in register.data do
 		local frame = assets.NodeListContainer:Clone()
@@ -784,16 +785,31 @@ local function BuildNodeList(self: types.Scene)
 		table.insert(self.RblxConnections, frame.NodeData["Insert Node"].MouseButton1Click:Connect(function() 
 			self.UiObjects.NodeList.Visible = false
 			local node = self:CreateNode(nodeData.NodeId)
+			node.Position = Vector2.new(0,0)
+			SetNodePosition(self, node, SnapToGrid(Vector2.new(node.Frame.AbsolutePosition.X, node.Frame.AbsolutePosition.Y), self.GridSize), true)
 			RegisterNodeComponents(self, node)
 		end))
-		
+
 		frame.Parent = scrollingFrame
 	end
+	
+	local size = 0
+
+	for i, frame in scrollingFrame:GetChildren() do
+		if frame:IsA("Frame") then
+			size += frame.AbsoluteSize.Y
+		end
+	end
+
+	scrollingFrame.CanvasSize = UDim2.fromOffset(0, size)
 end
 
 local function update(self: types.Scene, dt: number)
 	if self.SimulationSuspended then
 		return
+	end
+	for _, connection in self.Connections do
+		connectionFactory.update(connection, self.UiObjects.Container)
 	end
 end
 

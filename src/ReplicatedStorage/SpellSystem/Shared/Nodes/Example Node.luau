@@ -9,8 +9,8 @@ local validator = require(sharedSystem.Execution.Validator)
 
 local node = {
 	NodeId = "Example Node",
-	ImpactsScene = true,
 	NodeColor = Color3.new(0.145098, 0.27451, 0.372549),
+	ImpactScene = true,
 	
 	ShortDescription = "This is a description of an example node.",
 	Description = "This is a long description of an example node.",
