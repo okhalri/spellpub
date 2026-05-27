@@ -83,8 +83,11 @@ function factory.new(from: types.Component, to: types.Component, container: GuiO
 	return connection
 end
 
+local SNAP_RADIUS = 40
+
 -- Starts a ghost Path2D from fromComponent's output port that follows the mouse.
--- On mouse release, creates a real connection if a valid input port is under the cursor.
+-- Snaps to the nearest compatible input port within SNAP_RADIUS pixels.
+-- On mouse release, creates a real connection at the snap target (or port under cursor).
 -- Returns a cleanup function that cancels the draw early if needed.
 function factory.beginDraw(fromComponent: types.Component, container: GuiObject, scene: types.Scene): () -> ()
 	local outputBtn = fromComponent.Frame.TextLabel.Output :: ImageButton
@@ -99,6 +102,7 @@ function factory.beginDraw(fromComponent: types.Component, container: GuiObject,
 	ghost:SetControlPoints(makeControlPoints(fromAbs, fromAbs, container))
 
 	local done = false
+	local snapTarget: types.Component? = nil
 	local heartbeat: RBXScriptConnection
 	local inputEnded: RBXScriptConnection
 
@@ -113,32 +117,57 @@ function factory.beginDraw(fromComponent: types.Component, container: GuiObject,
 	heartbeat = RunService.Heartbeat:Connect(function()
 		if done then return end
 		local from = outputBtn.AbsolutePosition + outputBtn.AbsoluteSize / 2
-		-- GetMouseLocation is in raw screen space; subtract the GuiInset so it aligns
-		-- with AbsolutePosition which is reported in GUI-canvas space.
-		local mouseAbs = UserInputService:GetMouseLocation() - guiInset
-		ghost:SetControlPoints(makeControlPoints(from, mouseAbs, container))
+		local mouseAbs = UserInputService:GetMouseLocation() - GuiService:GetGuiInset()
+
+		local bestDist = SNAP_RADIUS
+		local best: types.Component? = nil
+
+		for _, node in scene.NodesById do
+			for _, component in node.Components do
+				if component.Behavior ~= "Input" then continue end
+				if not scene:CanCreateConnection(fromComponent, component) then continue end
+				local btn = component.Frame.TextLabel.Input :: ImageButton
+				local center = btn.AbsolutePosition + btn.AbsoluteSize / 2
+				local dist = (mouseAbs - center).Magnitude
+				if dist < bestDist then
+					bestDist = dist
+					best = component
+				end
+			end
+		end
+
+		snapTarget = best
+
+		local endpoint = if best then
+			(best.Frame.TextLabel.Input :: ImageButton).AbsolutePosition
+				+ (best.Frame.TextLabel.Input :: ImageButton).AbsoluteSize / 2
+			else mouseAbs
+
+		ghost:SetControlPoints(makeControlPoints(from, endpoint, container))
 	end)
 
 	inputEnded = UserInputService.InputEnded:Connect(function(input: InputObject)
 		if input.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
 		if done then return end
 
-		local mousePos = UserInputService:GetMouseLocation() - guiInset
-		local target: types.Component? = nil
+		local target = snapTarget
 
-		for _, node in scene.NodesById do
-			for _, component in node.Components do
-				if component.Behavior ~= "Input" then continue end
-				local btn = component.Frame.TextLabel.Input :: ImageButton
-				local pos = btn.AbsolutePosition
-				local size = btn.AbsoluteSize
-				if mousePos.X >= pos.X and mousePos.X <= pos.X + size.X
-					and mousePos.Y >= pos.Y and mousePos.Y <= pos.Y + size.Y then
-					target = component
-					break
+		if not target then
+			local mousePos = UserInputService:GetMouseLocation() - GuiService:GetGuiInset()
+			for _, node in scene.NodesById do
+				for _, component in node.Components do
+					if component.Behavior ~= "Input" then continue end
+					local btn = component.Frame.TextLabel.Input :: ImageButton
+					local pos = btn.AbsolutePosition
+					local size = btn.AbsoluteSize
+					if mousePos.X >= pos.X and mousePos.X <= pos.X + size.X
+						and mousePos.Y >= pos.Y and mousePos.Y <= pos.Y + size.Y then
+						target = component
+						break
+					end
 				end
+				if target then break end
 			end
-			if target then break end
 		end
 
 		cleanup()

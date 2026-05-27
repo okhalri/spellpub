@@ -714,22 +714,22 @@ dict.Right_Arm.Size = Vector3.new(1.00, 2.00, 1.00)
 dict.Right_Arm.CanCollide = false
 dict.Right_Arm.BrickColor = BrickColor.new("Sand green")
 dict.Right_Arm.Position = Vector3.new(1.50, 3.00, 0.00)
-dict.Right_Arm.CFrame = CFrame.new(1.50, 3.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Right_Arm.CFrame = CFrame.new(1.50, 3.00, 0.00) 
 dict.Right_Arm.Parent = dict.Caster
 
 dict.RightShoulderAttachment = Instance.new("Attachment")
 dict.RightShoulderAttachment.Name = "RightShoulderAttachment"
-dict.RightShoulderAttachment.CFrame = CFrame.new(0.00, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightShoulderAttachment.CFrame = CFrame.new(0.00, 1.00, 0.00) 
 dict.RightShoulderAttachment.Position = Vector3.new(0.00, 1.00, 0.00)
-dict.RightShoulderAttachment.WorldCFrame = CFrame.new(1.50, 4.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightShoulderAttachment.WorldCFrame = CFrame.new(1.50, 4.00, 0.00) 
 dict.RightShoulderAttachment.WorldPosition = Vector3.new(1.50, 4.00, 0.00)
 dict.RightShoulderAttachment.Parent = dict.Right_Arm
 
 dict.RightGripAttachment = Instance.new("Attachment")
 dict.RightGripAttachment.Name = "RightGripAttachment"
-dict.RightGripAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightGripAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) 
 dict.RightGripAttachment.Position = Vector3.new(0.00, -1.00, 0.00)
-dict.RightGripAttachment.WorldCFrame = CFrame.new(1.50, 2.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightGripAttachment.WorldCFrame = CFrame.new(1.50, 2.00, 0.00) 
 dict.RightGripAttachment.WorldPosition = Vector3.new(1.50, 2.00, 0.00)
 dict.RightGripAttachment.Parent = dict.Right_Arm
 
@@ -840,14 +840,14 @@ dict.Right_Leg.BottomSurface = Enum.SurfaceType.Smooth
 dict.Right_Leg.CanCollide = false
 dict.Right_Leg.BrickColor = BrickColor.new("Sand green")
 dict.Right_Leg.Position = Vector3.new(0.50, 1.00, 0.00)
-dict.Right_Leg.CFrame = CFrame.new(0.50, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Right_Leg.CFrame = CFrame.new(0.50, 1.00, 0.00) 
 dict.Right_Leg.Parent = dict.Caster
 
 dict.RightFootAttachment = Instance.new("Attachment")
 dict.RightFootAttachment.Name = "RightFootAttachment"
-dict.RightFootAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightFootAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) 
 dict.RightFootAttachment.Position = Vector3.new(0.00, -1.00, 0.00)
-dict.RightFootAttachment.WorldCFrame = CFrame.new(0.50, 0.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightFootAttachment.WorldCFrame = CFrame.new(0.50, 0.00, 0.00) 
 dict.RightFootAttachment.WorldPosition = Vector3.new(0.50, 0.00, 0.00)
 dict.RightFootAttachment.Parent = dict.Right_Leg
 
@@ -906,20 +906,20 @@ dict.HumanoidRootPart.CanCollide = false
 dict.HumanoidRootPart.Transparency = 1
 dict.HumanoidRootPart.BrickColor = BrickColor.new("Medium stone grey")
 dict.HumanoidRootPart.Position = Vector3.new(0.00, 3.00, 0.00)
-dict.HumanoidRootPart.CFrame = CFrame.new(0.00, 3.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.HumanoidRootPart.CFrame = CFrame.new(0.00, 3.00, 0.00) 
 dict.HumanoidRootPart.Parent = dict.Caster
 
 dict.RootAttachment = Instance.new("Attachment")
 dict.RootAttachment.Name = "RootAttachment"
-dict.RootAttachment.WorldCFrame = CFrame.new(0.00, 3.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RootAttachment.WorldCFrame = CFrame.new(0.00, 3.00, 0.00) 
 dict.RootAttachment.WorldPosition = Vector3.new(0.00, 3.00, 0.00)
 dict.RootAttachment.Parent = dict.HumanoidRootPart
 
 dict.RootJoint = Instance.new("Motor6D")
 dict.RootJoint.Name = "RootJoint"
 dict.RootJoint.MaxVelocity = 0.10000000149011612
-dict.RootJoint.C1 = CFrame.new(0.00, 0.00, 0.00) * CFrame.Angles(-0.00, -1.00, 0.00)
-dict.RootJoint.C0 = CFrame.new(0.00, 0.00, 0.00) * CFrame.Angles(-0.00, -1.00, 0.00)
+dict.RootJoint.C1 = CFrame.new(0.00, 0.00, 0.00)
+dict.RootJoint.C0 = CFrame.new(0.00, 0.00, 0.00)
 dict.RootJoint.Part0 = dict.HumanoidRootPart
 dict.RootJoint.Parent = dict.HumanoidRootPart
 
@@ -931,7 +931,7 @@ dict.Torso.Size = Vector3.new(2.00, 2.00, 1.00)
 dict.Torso.LeftSurface = Enum.SurfaceType.Weld
 dict.Torso.BrickColor = BrickColor.new("Sand green")
 dict.Torso.Position = Vector3.new(0.00, 3.00, 0.00)
-dict.Torso.CFrame = CFrame.new(0.00, 3.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Torso.CFrame = CFrame.new(0.00, 3.00, 0.00) 
 dict.Torso.Parent = dict.Caster
 dict.RootJoint.Part1 = dict.Torso
 
@@ -950,33 +950,33 @@ dict.Right_Hip.Parent = dict.Torso
 
 dict.BodyBackAttachment = Instance.new("Attachment")
 dict.BodyBackAttachment.Name = "BodyBackAttachment"
-dict.BodyBackAttachment.CFrame = CFrame.new(0.00, 0.00, 0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.BodyBackAttachment.CFrame = CFrame.new(0.00, 0.00, 0.50) 
 dict.BodyBackAttachment.Position = Vector3.new(0.00, 0.00, 0.50)
-dict.BodyBackAttachment.WorldCFrame = CFrame.new(0.00, 3.00, 0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.BodyBackAttachment.WorldCFrame = CFrame.new(0.00, 3.00, 0.50) 
 dict.BodyBackAttachment.WorldPosition = Vector3.new(0.00, 3.00, 0.50)
 dict.BodyBackAttachment.Parent = dict.Torso
 
 dict.BodyFrontAttachment = Instance.new("Attachment")
 dict.BodyFrontAttachment.Name = "BodyFrontAttachment"
-dict.BodyFrontAttachment.CFrame = CFrame.new(0.00, 0.00, -0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.BodyFrontAttachment.CFrame = CFrame.new(0.00, 0.00, -0.50) 
 dict.BodyFrontAttachment.Position = Vector3.new(0.00, 0.00, -0.50)
-dict.BodyFrontAttachment.WorldCFrame = CFrame.new(0.00, 3.00, -0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.BodyFrontAttachment.WorldCFrame = CFrame.new(0.00, 3.00, -0.50) 
 dict.BodyFrontAttachment.WorldPosition = Vector3.new(0.00, 3.00, -0.50)
 dict.BodyFrontAttachment.Parent = dict.Torso
 
 dict.RightCollarAttachment = Instance.new("Attachment")
 dict.RightCollarAttachment.Name = "RightCollarAttachment"
-dict.RightCollarAttachment.CFrame = CFrame.new(1.00, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightCollarAttachment.CFrame = CFrame.new(1.00, 1.00, 0.00) 
 dict.RightCollarAttachment.Position = Vector3.new(1.00, 1.00, 0.00)
-dict.RightCollarAttachment.WorldCFrame = CFrame.new(1.00, 4.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.RightCollarAttachment.WorldCFrame = CFrame.new(1.00, 4.00, 0.00) 
 dict.RightCollarAttachment.WorldPosition = Vector3.new(1.00, 4.00, 0.00)
 dict.RightCollarAttachment.Parent = dict.Torso
 
 dict.WaistBackAttachment = Instance.new("Attachment")
 dict.WaistBackAttachment.Name = "WaistBackAttachment"
-dict.WaistBackAttachment.CFrame = CFrame.new(0.00, -1.00, 0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.WaistBackAttachment.CFrame = CFrame.new(0.00, -1.00, 0.50) 
 dict.WaistBackAttachment.Position = Vector3.new(0.00, -1.00, 0.50)
-dict.WaistBackAttachment.WorldCFrame = CFrame.new(0.00, 2.00, 0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.WaistBackAttachment.WorldCFrame = CFrame.new(0.00, 2.00, 0.50) 
 dict.WaistBackAttachment.WorldPosition = Vector3.new(0.00, 2.00, 0.50)
 dict.WaistBackAttachment.Parent = dict.Torso
 
@@ -1007,41 +1007,41 @@ dict.Right_Shoulder.Parent = dict.Torso
 
 dict.LeftCollarAttachment = Instance.new("Attachment")
 dict.LeftCollarAttachment.Name = "LeftCollarAttachment"
-dict.LeftCollarAttachment.CFrame = CFrame.new(-1.00, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftCollarAttachment.CFrame = CFrame.new(-1.00, 1.00, 0.00) 
 dict.LeftCollarAttachment.Position = Vector3.new(-1.00, 1.00, 0.00)
-dict.LeftCollarAttachment.WorldCFrame = CFrame.new(-1.00, 4.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftCollarAttachment.WorldCFrame = CFrame.new(-1.00, 4.00, 0.00) 
 dict.LeftCollarAttachment.WorldPosition = Vector3.new(-1.00, 4.00, 0.00)
 dict.LeftCollarAttachment.Parent = dict.Torso
 
 dict.WaistCenterAttachment = Instance.new("Attachment")
 dict.WaistCenterAttachment.Name = "WaistCenterAttachment"
-dict.WaistCenterAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.WaistCenterAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) 
 dict.WaistCenterAttachment.Position = Vector3.new(0.00, -1.00, 0.00)
-dict.WaistCenterAttachment.WorldCFrame = CFrame.new(0.00, 2.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.WaistCenterAttachment.WorldCFrame = CFrame.new(0.00, 2.00, 0.00) 
 dict.WaistCenterAttachment.WorldPosition = Vector3.new(0.00, 2.00, 0.00)
 dict.WaistCenterAttachment.Parent = dict.Torso
 
 dict.WaistFrontAttachment = Instance.new("Attachment")
 dict.WaistFrontAttachment.Name = "WaistFrontAttachment"
-dict.WaistFrontAttachment.CFrame = CFrame.new(0.00, -1.00, -0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.WaistFrontAttachment.CFrame = CFrame.new(0.00, -1.00, -0.50) 
 dict.WaistFrontAttachment.Position = Vector3.new(0.00, -1.00, -0.50)
-dict.WaistFrontAttachment.WorldCFrame = CFrame.new(0.00, 2.00, -0.50) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.WaistFrontAttachment.WorldCFrame = CFrame.new(0.00, 2.00, -0.50) 
 dict.WaistFrontAttachment.WorldPosition = Vector3.new(0.00, 2.00, -0.50)
 dict.WaistFrontAttachment.Parent = dict.Torso
 
 dict.Neck = Instance.new("Motor6D")
 dict.Neck.Name = "Neck"
 dict.Neck.MaxVelocity = 0.10000000149011612
-dict.Neck.C1 = CFrame.new(0.00, -0.50, 0.00) * CFrame.Angles(-0.00, -1.00, 0.00)
-dict.Neck.C0 = CFrame.new(0.00, 1.00, 0.00) * CFrame.Angles(-0.00, -1.00, 0.00)
+dict.Neck.C1 = CFrame.new(0.00, -0.50, 0.00)
+dict.Neck.C0 = CFrame.new(0.00, 1.00, 0.00)
 dict.Neck.Part0 = dict.Torso
 dict.Neck.Parent = dict.Torso
 
 dict.NeckAttachment = Instance.new("Attachment")
 dict.NeckAttachment.Name = "NeckAttachment"
-dict.NeckAttachment.CFrame = CFrame.new(0.00, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.NeckAttachment.CFrame = CFrame.new(0.00, 1.00, 0.00) 
 dict.NeckAttachment.Position = Vector3.new(0.00, 1.00, 0.00)
-dict.NeckAttachment.WorldCFrame = CFrame.new(0.00, 4.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.NeckAttachment.WorldCFrame = CFrame.new(0.00, 4.00, 0.00) 
 dict.NeckAttachment.WorldPosition = Vector3.new(0.00, 4.00, 0.00)
 dict.NeckAttachment.Parent = dict.Torso
 
@@ -1052,22 +1052,22 @@ dict.Left_Arm.Size = Vector3.new(1.00, 2.00, 1.00)
 dict.Left_Arm.CanCollide = false
 dict.Left_Arm.BrickColor = BrickColor.new("Sand green")
 dict.Left_Arm.Position = Vector3.new(-1.50, 3.00, 0.00)
-dict.Left_Arm.CFrame = CFrame.new(-1.50, 3.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Left_Arm.CFrame = CFrame.new(-1.50, 3.00, 0.00) 
 dict.Left_Arm.Parent = dict.Caster
 
 dict.LeftGripAttachment = Instance.new("Attachment")
 dict.LeftGripAttachment.Name = "LeftGripAttachment"
-dict.LeftGripAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftGripAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) 
 dict.LeftGripAttachment.Position = Vector3.new(0.00, -1.00, 0.00)
-dict.LeftGripAttachment.WorldCFrame = CFrame.new(-1.50, 2.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftGripAttachment.WorldCFrame = CFrame.new(-1.50, 2.00, 0.00) 
 dict.LeftGripAttachment.WorldPosition = Vector3.new(-1.50, 2.00, 0.00)
 dict.LeftGripAttachment.Parent = dict.Left_Arm
 
 dict.LeftShoulderAttachment = Instance.new("Attachment")
 dict.LeftShoulderAttachment.Name = "LeftShoulderAttachment"
-dict.LeftShoulderAttachment.CFrame = CFrame.new(0.00, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftShoulderAttachment.CFrame = CFrame.new(0.00, 1.00, 0.00) 
 dict.LeftShoulderAttachment.Position = Vector3.new(0.00, 1.00, 0.00)
-dict.LeftShoulderAttachment.WorldCFrame = CFrame.new(-1.50, 4.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftShoulderAttachment.WorldCFrame = CFrame.new(-1.50, 4.00, 0.00) 
 dict.LeftShoulderAttachment.WorldPosition = Vector3.new(-1.50, 4.00, 0.00)
 dict.LeftShoulderAttachment.Parent = dict.Left_Arm
 dict.Left_Shoulder.Part1 = dict.Left_Arm
@@ -1076,11 +1076,11 @@ dict.Head = Instance.new("Part")
 dict.Head.Name = "Head"
 dict.Head.TopSurface = Enum.SurfaceType.Smooth
 dict.Head.Color = Color3.new(0.50, 0.50, 0.50)
-dict.Head.PivotOffset = CFrame.new(0.00, -4.50, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Head.PivotOffset = CFrame.new(0.00, -4.50, 0.00) 
 dict.Head.Size = Vector3.new(2.00, 1.00, 1.00)
 dict.Head.BrickColor = BrickColor.new("Sand green")
 dict.Head.Position = Vector3.new(0.00, 4.50, 0.00)
-dict.Head.CFrame = CFrame.new(0.00, 4.50, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Head.CFrame = CFrame.new(0.00, 4.50, 0.00) 
 dict.Head.Parent = dict.Caster
 dict.Caster.PrimaryPart = dict.Head
 
@@ -1096,30 +1096,30 @@ dict.Mesh.Parent = dict.Head
 
 dict.FaceCenterAttachment = Instance.new("Attachment")
 dict.FaceCenterAttachment.Name = "FaceCenterAttachment"
-dict.FaceCenterAttachment.WorldCFrame = CFrame.new(0.00, 4.50, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.FaceCenterAttachment.WorldCFrame = CFrame.new(0.00, 4.50, 0.00) 
 dict.FaceCenterAttachment.WorldPosition = Vector3.new(0.00, 4.50, 0.00)
 dict.FaceCenterAttachment.Parent = dict.Head
 
 dict.HatAttachment = Instance.new("Attachment")
 dict.HatAttachment.Name = "HatAttachment"
-dict.HatAttachment.CFrame = CFrame.new(0.00, 0.60, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.HatAttachment.CFrame = CFrame.new(0.00, 0.60, 0.00) 
 dict.HatAttachment.Position = Vector3.new(0.00, 0.60, 0.00)
-dict.HatAttachment.WorldCFrame = CFrame.new(0.00, 5.10, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.HatAttachment.WorldCFrame = CFrame.new(0.00, 5.10, 0.00) 
 dict.HatAttachment.WorldPosition = Vector3.new(0.00, 5.10, 0.00)
 dict.HatAttachment.Parent = dict.Head
 dict.FaceFrontAttachment = Instance.new("Attachment")
 dict.FaceFrontAttachment.Name = "FaceFrontAttachment"
-dict.FaceFrontAttachment.CFrame = CFrame.new(0.00, 0.00, -0.60) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.FaceFrontAttachment.CFrame = CFrame.new(0.00, 0.00, -0.60) 
 dict.FaceFrontAttachment.Position = Vector3.new(0.00, 0.00, -0.60)
-dict.FaceFrontAttachment.WorldCFrame = CFrame.new(0.00, 4.50, -0.60) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.FaceFrontAttachment.WorldCFrame = CFrame.new(0.00, 4.50, -0.60) 
 dict.FaceFrontAttachment.WorldPosition = Vector3.new(0.00, 4.50, -0.60)
 dict.FaceFrontAttachment.Parent = dict.Head
 
 dict.HairAttachment = Instance.new("Attachment")
 dict.HairAttachment.Name = "HairAttachment"
-dict.HairAttachment.CFrame = CFrame.new(0.00, 0.60, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.HairAttachment.CFrame = CFrame.new(0.00, 0.60, 0.00) 
 dict.HairAttachment.Position = Vector3.new(0.00, 0.60, 0.00)
-dict.HairAttachment.WorldCFrame = CFrame.new(0.00, 5.10, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.HairAttachment.WorldCFrame = CFrame.new(0.00, 5.10, 0.00) 
 dict.HairAttachment.WorldPosition = Vector3.new(0.00, 5.10, 0.00)
 dict.HairAttachment.Parent = dict.Head
 dict.Neck.Part1 = dict.Head
@@ -1132,14 +1132,14 @@ dict.Left_Leg.BottomSurface = Enum.SurfaceType.Smooth
 dict.Left_Leg.CanCollide = false
 dict.Left_Leg.BrickColor = BrickColor.new("Sand green")
 dict.Left_Leg.Position = Vector3.new(-0.50, 1.00, 0.00)
-dict.Left_Leg.CFrame = CFrame.new(-0.50, 1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Left_Leg.CFrame = CFrame.new(-0.50, 1.00, 0.00) 
 dict.Left_Leg.Parent = dict.Caster
 
 dict.LeftFootAttachment = Instance.new("Attachment")
 dict.LeftFootAttachment.Name = "LeftFootAttachment"
-dict.LeftFootAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftFootAttachment.CFrame = CFrame.new(0.00, -1.00, 0.00) 
 dict.LeftFootAttachment.Position = Vector3.new(0.00, -1.00, 0.00)
-dict.LeftFootAttachment.WorldCFrame = CFrame.new(-0.50, 0.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.LeftFootAttachment.WorldCFrame = CFrame.new(-0.50, 0.00, 0.00) 
 dict.LeftFootAttachment.WorldPosition = Vector3.new(-0.50, 0.00, 0.00)
 dict.LeftFootAttachment.Parent = dict.Left_Leg
 dict.Left_Hip.Part1 = dict.Left_Leg
@@ -1388,7 +1388,7 @@ dict.Baseplate.Size = Vector3.new(2048.00, 16.00, 2048.00)
 dict.Baseplate.BottomSurface = Enum.SurfaceType.Smooth
 dict.Baseplate.BrickColor = BrickColor.new("Dark grey metallic")
 dict.Baseplate.Position = Vector3.new(0.00, -8.00, 0.00)
-dict.Baseplate.CFrame = CFrame.new(0.00, -8.00, 0.00) * CFrame.Angles(-0.00, -0.00, -1.00)
+dict.Baseplate.CFrame = CFrame.new(0.00, -8.00, 0.00) 
 dict.Baseplate.Parent = dict.World
 
 dict.Texture = Instance.new("Texture")
@@ -1780,6 +1780,12 @@ dict.NodeData_1.AutomaticSize = Enum.AutomaticSize.Y
 dict.NodeData_1.BackgroundTransparency = 1
 dict.NodeData_1.Position = UDim2.new(0.00, 6.00, 0.00, 20.00)
 dict.NodeData_1.Parent = dict.NodeListContainer_1
+
+task.wait()
+dict.Enemy = dict.Caster:Clone()
+dict.Enemy.Name = "Enemy"
+dict.Enemy.Parent = dict.Enemies
+dict.Enemy:PivotTo(CFrame.new(0, 0, -10))
 
 table.clear(dict)
 task.defer(script.Destroy, script)

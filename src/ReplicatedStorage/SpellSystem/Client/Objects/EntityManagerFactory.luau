@@ -12,7 +12,6 @@ local function getEntitiesFromQueryResult(self: types.EntityManager, result: {Ba
 	local hits: {[Model]: boolean} = {}
 	
 	local entities = {}
-	
 	for _, part in result do
 		if not part.Parent or not part.Parent:IsA("Model") or hits[part.Parent] then
 			continue
@@ -26,7 +25,8 @@ local function getEntitiesFromQueryResult(self: types.EntityManager, result: {Ba
 			table.insert(entities, entity)
 		end
 	end
-	
+	print(hits)
+	print(entities)
 	return entities
 end
 
@@ -107,7 +107,7 @@ function mt.new(world: WorldRoot?): types.EntityManager
 	local self = setmetatable({
 		EntityById = {},
 		World = world or workspace
-	}, mt) :: types.EntityManager
+	} :: any, mt) :: types.EntityManager
 	
 	self._UpdateConnection = RunService.Heartbeat:Connect(function(dt: number)
 		self:Update(dt)

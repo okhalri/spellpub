@@ -354,6 +354,7 @@ export type Scene = {
 		UiScale: UIScale,
 		Container: ImageLabel,
 		Viewport: ViewportFrame,
+		ViewportCamera: Camera,
 		NodeList: CanvasGroup,
 		ScreenGui: ScreenGui
 	},

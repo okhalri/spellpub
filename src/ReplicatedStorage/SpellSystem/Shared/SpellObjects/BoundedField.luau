@@ -86,7 +86,7 @@ return {
 		world: WorldRoot
 	): types.Entity<types.BoundedFieldExtension>
 		local originCF = origin.Coordinate
-		print(origin)
+		
 		local part = Instance.new("Part")
 		part.Anchored = true
 		part.CanCollide = false

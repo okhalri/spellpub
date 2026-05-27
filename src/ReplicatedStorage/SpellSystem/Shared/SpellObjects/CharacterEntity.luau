@@ -14,7 +14,7 @@ function mt.new(owner: Player, coordinate: CFrame, character: Model): types.Enti
 	local entity = entityConstructor.new(owner, coordinate) :: types.Entity<types.CharacterExtension>
 	
 	entity.Character = character
-	
+	character:SetAttribute("EntityId", entity.Id)
 	return entity
 end
 
